@@ -41,10 +41,10 @@ export async function POST(req: NextRequest) {
 
   // Toggle KYC status
   if (parsed.action === "verify") {
-    setVerified(publicKey);
+    await setVerified(publicKey);
     return NextResponse.json({ address: publicKey, verified: true });
   } else if (parsed.action === "unverify") {
-    removeVerified(publicKey);
+    await removeVerified(publicKey);
     return NextResponse.json({ address: publicKey, verified: false });
   }
 

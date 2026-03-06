@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "address is required" }, { status: 400 });
   }
 
-  const verified = isVerified(address);
+  const verified = await isVerified(address);
   return NextResponse.json(
     { address, verified },
     {
